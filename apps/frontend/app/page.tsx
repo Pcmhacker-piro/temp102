@@ -5,7 +5,7 @@ export default async function App(){
   return (
     <>
       <div>
-        {JSON.stringify(users)}
+        {JSON.stringify({users})}
       </div>
     </>
   )
