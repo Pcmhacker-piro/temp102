@@ -23,4 +23,4 @@ jobs:
           context: ./
           file: ./docker/dockerfile.frontend
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/my-turborepo-frontend:${{ github.sha }}
+          tags: ${{ secrets.DOCKER_USERNAME }}/my-turborepo-frontend:${{ github.sha }}j
