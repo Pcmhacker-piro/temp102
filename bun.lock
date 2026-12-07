@@ -16,7 +16,7 @@
         "typescript": "7.0.2",
       },
     },
-    "apps/web": {
+    "apps/frontend": {
       "name": "web",
       "version": "0.1.0",
       "dependencies": {
@@ -706,7 +706,7 @@
 
     "verkit": ["verkit@0.5.0", "", {}, "sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g=="],
 
-    "web": ["web@workspace:apps/web"],
+    "web": ["web@workspace:apps/frontend"],
 
     "which": ["which@2.0.2", "", { "dependencies": { "isexe": "^2.0.0" }, "bin": { "node-which": "./bin/node-which" } }, "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA=="],
 
