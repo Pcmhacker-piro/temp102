@@ -23,4 +23,11 @@ jobs:
           context: ./
           file: ./docker/dockerfile.ws
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/my-turborepo-ws:${{ github.sha }}    
+          tags: ${{ secrets.DOCKER_USERNAME }}/my-turborepo-ws:${{ github.sha }}
+
+      - name: Deploy new SHA to Render
+        run: |
+          curl -fsS -X POST "https://api.render.com/v1/services/${{ secrets.RENDER_WS_SERVICE_ID }}/deploys" \
+            -H "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d "{\"imgURL\": \"docker.io/${{ secrets.DOCKER_USERNAME }}/my-turborepo-ws:${{ github.sha }}\"}"
