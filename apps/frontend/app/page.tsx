@@ -10,3 +10,4 @@ export default async function App(){
     </>
   )
 }
+export const dynamic = "force-dynamic";
