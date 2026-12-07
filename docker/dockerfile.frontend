@@ -7,7 +7,7 @@ COPY packages ./packages
 COPY apps/frontend ./apps/frontend
 
 RUN bun install --frozen-lockfile
-RUN cd packages && bunx prisma@6.19.3 generate
+RUN cd packages && bun install --frozen-lockfile && bunx prisma generate
 RUN cd apps/frontend && bun run build
 
 EXPOSE 3000

@@ -7,7 +7,7 @@ COPY packages ./packages
 COPY apps/ws ./apps/ws
 
 RUN bun install --frozen-lockfile
-RUN cd packages && bunx prisma@6.19.3 generate
+RUN cd packages && bun install --frozen-lockfile && bunx prisma generate
 
 EXPOSE 8080
 
