@@ -24,10 +24,3 @@ jobs:
           file: ./docker/dockerfile.backend
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/my-turborepo-backend:${{ github.sha }}
-
-      - name: Deploy new SHA to Render
-        run: |
-          curl --fail-with-body -sS -X POST "https://api.render.com/v1/services/${{ secrets.RENDER_BACKEND_SERVICE_ID }}/deploys" \
-            -H "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}" \
-            -H "Content-Type: application/json" \
-            -d "{\"imageUrl\": \"docker.io/${{ secrets.DOCKER_USERNAME }}/my-turborepo-backend:${{ github.sha }}\"}"
